@@ -76,6 +76,11 @@ async function lifeRender(){const epoch=++lifeEpoch,target=chatTarget;if(!target
 let lifeAutoBusy=false,lifeActionBusy=0;
 async function lifeAutoRefresh(){if(lifeAutoBusy||lifeActionBusy||lifePanel.hidden||document.hidden||!chatTarget)return;lifeAutoBusy=true;try{await lifeRender();}finally{lifeAutoBusy=false;}}
 setInterval(lifeAutoRefresh,5000);
+function lifeReconnect(){if(!lifePanel.hidden&&chatTarget&&!document.hidden)void lifeAutoRefresh();}
+window.addEventListener('online',lifeReconnect);
+document.addEventListener('visibilitychange',lifeReconnect);
+window.addEventListener('pageshow',lifeReconnect);
+
 lifeButton.onclick=()=>{if(!lifePanel.hidden){lifeClose();return;}lifePanel.hidden=false;lifeRender();};
 new MutationObserver(()=>{if($('chatpanel').hidden)lifeClose();}).observe($('chatpanel'),{attributes:true,attributeFilter:['hidden']});
 </script></html>
