@@ -9,3 +9,16 @@ self.addEventListener('notificationclick',event=>{
  const url=new URL('./?open='+ (event.notification.data?.kind==='match'?'match':'message'),self.registration.scope).href;
  event.waitUntil((async()=>{const windows=await clients.matchAll({type:'window',includeUncontrolled:true});for(const c of windows){if(c.url.startsWith(self.registration.scope)){await c.navigate(url);return c.focus();}}return clients.openWindow(url);})());
 });
+
+const FL_CACHE='freelove-static-v1';
+self.addEventListener('install',event=>{
+ event.waitUntil((async()=>{const cache=await caches.open(FL_CACHE);await cache.add(new Request(new URL('manifest.json',self.registration.scope),{cache:'reload'}));await self.skipWaiting();})());
+});
+self.addEventListener('activate',event=>{
+ event.waitUntil((async()=>{for(const key of await caches.keys()){if(key.startsWith('freelove-static-')&&key!==FL_CACHE)await caches.delete(key);}await clients.claim();})());
+});
+self.addEventListener('fetch',event=>{
+ const req=event.request;
+ if(req.method!=='GET'||req.url!==new URL('manifest.json',self.registration.scope).href)return;
+ event.respondWith((async()=>{const cache=await caches.open(FL_CACHE);try{const response=await fetch(req);if(response.ok)await cache.put(req,response.clone());return response;}catch(error){const saved=await cache.match(req);if(saved)return saved;throw error;}})());
+});
