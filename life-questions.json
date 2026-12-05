@@ -1,0 +1,452 @@
+[
+  {
+    "id": 1,
+    "category": 1,
+    "question": {
+      "sk": "Ako prejavuješ lásku?",
+      "cs": "Jak projevuješ lásku?",
+      "hu": "Hogyan fejezed ki a szereteted?"
+    }
+  },
+  {
+    "id": 2,
+    "category": 1,
+    "question": {
+      "sk": "Čo ti pomáha cítiť dôveru?",
+      "cs": "Co ti pomáhá cítit důvěru?",
+      "hu": "Mi segít abban, hogy bízz valakiben?"
+    }
+  },
+  {
+    "id": 3,
+    "category": 1,
+    "question": {
+      "sk": "Partner má zlý deň. Čo urobíš?",
+      "cs": "Partner má špatný den. Co uděláš?",
+      "hu": "A párodnak rossz napja van. Mit teszel?"
+    }
+  },
+  {
+    "id": 4,
+    "category": 1,
+    "question": {
+      "sk": "Ako oslavuješ výročie?",
+      "cs": "Jak slavíš výročí?",
+      "hu": "Hogyan ünnepled az évfordulót?"
+    }
+  },
+  {
+    "id": 5,
+    "category": 1,
+    "question": {
+      "sk": "Koľko času potrebuješ pre seba?",
+      "cs": "Kolik času potřebuješ pro sebe?",
+      "hu": "Mennyi időre van szükséged egyedül?"
+    }
+  },
+  {
+    "id": 6,
+    "category": 1,
+    "question": {
+      "sk": "Čo pre teba znamená vernosť?",
+      "cs": "Co pro tebe znamená věrnost?",
+      "hu": "Mit jelent számodra a hűség?"
+    }
+  },
+  {
+    "id": 7,
+    "category": 1,
+    "question": {
+      "sk": "Ako rád dostávaš pozornosť?",
+      "cs": "Jak rád dostáváš pozornost?",
+      "hu": "Milyen figyelmességnek örülsz?"
+    }
+  },
+  {
+    "id": 8,
+    "category": 1,
+    "question": {
+      "sk": "Ako hovoríš o pocitoch?",
+      "cs": "Jak mluvíš o pocitech?",
+      "hu": "Hogyan beszélsz az érzéseidről?"
+    }
+  },
+  {
+    "id": 9,
+    "category": 1,
+    "question": {
+      "sk": "Čo ti robí radosť vo vzťahu?",
+      "cs": "Co ti dělá radost ve vztahu?",
+      "hu": "Mi okoz örömet egy kapcsolatban?"
+    }
+  },
+  {
+    "id": 10,
+    "category": 1,
+    "question": {
+      "sk": "Ako si predstavuješ romantický večer?",
+      "cs": "Jak si představuješ romantický večer?",
+      "hu": "Milyen számodra egy romantikus este?"
+    }
+  },
+  {
+    "id": 11,
+    "category": 2,
+    "question": {
+      "sk": "Ako si rozdelíme domáce práce?",
+      "cs": "Jak si rozdělíme domácí práce?",
+      "hu": "Hogyan osszuk meg a házimunkát?"
+    }
+  },
+  {
+    "id": 12,
+    "category": 2,
+    "question": {
+      "sk": "Ako plánuješ nákupy?",
+      "cs": "Jak plánuješ nákupy?",
+      "hu": "Hogyan tervezed a bevásárlást?"
+    }
+  },
+  {
+    "id": 13,
+    "category": 2,
+    "question": {
+      "sk": "Ako riešiš spoločné výdavky?",
+      "cs": "Jak řešíš společné výdaje?",
+      "hu": "Hogyan kezeled a közös kiadásokat?"
+    }
+  },
+  {
+    "id": 14,
+    "category": 2,
+    "question": {
+      "sk": "Aké bývanie preferuješ?",
+      "cs": "Jaké bydlení preferuješ?",
+      "hu": "Milyen otthont szeretnél?"
+    }
+  },
+  {
+    "id": 15,
+    "category": 2,
+    "question": {
+      "sk": "Ako vyzerá tvoje ideálne ráno?",
+      "cs": "Jak vypadá tvé ideální ráno?",
+      "hu": "Milyen az ideális reggeled?"
+    }
+  },
+  {
+    "id": 16,
+    "category": 2,
+    "question": {
+      "sk": "Ako tráviš večer po práci?",
+      "cs": "Jak trávíš večer po práci?",
+      "hu": "Hogyan töltöd a munka utáni estét?"
+    }
+  },
+  {
+    "id": 17,
+    "category": 2,
+    "question": {
+      "sk": "Ako často varíš?",
+      "cs": "Jak často vaříš?",
+      "hu": "Milyen gyakran főzöl?"
+    }
+  },
+  {
+    "id": 18,
+    "category": 2,
+    "question": {
+      "sk": "Aký máš vzťah k domácim zvieratám?",
+      "cs": "Jaký máš vztah k domácím zvířatům?",
+      "hu": "Hogyan viszonyulsz a háziállatokhoz?"
+    }
+  },
+  {
+    "id": 19,
+    "category": 2,
+    "question": {
+      "sk": "Ako plánuješ svoj týždeň?",
+      "cs": "Jak plánuješ svůj týden?",
+      "hu": "Hogyan tervezed a hetedet?"
+    }
+  },
+  {
+    "id": 20,
+    "category": 2,
+    "question": {
+      "sk": "Ako pristupuješ k poriadku?",
+      "cs": "Jak přistupuješ k pořádku?",
+      "hu": "Mennyire fontos számodra a rend?"
+    }
+  },
+  {
+    "id": 21,
+    "category": 3,
+    "question": {
+      "sk": "Akú úlohu má rodina v tvojom živote?",
+      "cs": "Jakou roli má rodina v tvém životě?",
+      "hu": "Milyen szerepet játszik a család az életedben?"
+    }
+  },
+  {
+    "id": 22,
+    "category": 3,
+    "question": {
+      "sk": "Ako si predstavuješ budúcnosť?",
+      "cs": "Jak si představuješ budoucnost?",
+      "hu": "Hogyan képzeled el a jövőt?"
+    }
+  },
+  {
+    "id": 23,
+    "category": 3,
+    "question": {
+      "sk": "Aké rodinné tradície máš rád?",
+      "cs": "Jaké rodinné tradice máš rád?",
+      "hu": "Milyen családi hagyományokat szeretsz?"
+    }
+  },
+  {
+    "id": 24,
+    "category": 3,
+    "question": {
+      "sk": "Ako vnímaš rodičovstvo?",
+      "cs": "Jak vnímáš rodičovství?",
+      "hu": "Hogyan gondolkodsz a szülőségről?"
+    }
+  },
+  {
+    "id": 25,
+    "category": 3,
+    "question": {
+      "sk": "Ako tráviš sviatky?",
+      "cs": "Jak trávíš svátky?",
+      "hu": "Hogyan töltöd az ünnepeket?"
+    }
+  },
+  {
+    "id": 26,
+    "category": 3,
+    "question": {
+      "sk": "Ako podporuješ sny blízkych?",
+      "cs": "Jak podporuješ sny blízkých?",
+      "hu": "Hogyan támogatod szeretteid álmait?"
+    }
+  },
+  {
+    "id": 27,
+    "category": 3,
+    "question": {
+      "sk": "Čo znamená pre teba domov?",
+      "cs": "Co pro tebe znamená domov?",
+      "hu": "Mit jelent számodra az otthon?"
+    }
+  },
+  {
+    "id": 28,
+    "category": 3,
+    "question": {
+      "sk": "Ako často navštevuješ rodinu?",
+      "cs": "Jak často navštěvuješ rodinu?",
+      "hu": "Milyen gyakran látogatod a családodat?"
+    }
+  },
+  {
+    "id": 29,
+    "category": 3,
+    "question": {
+      "sk": "Ktoré hodnoty sú pre teba dôležité?",
+      "cs": "Které hodnoty jsou pro tebe důležité?",
+      "hu": "Mely értékek fontosak számodra?"
+    }
+  },
+  {
+    "id": 30,
+    "category": 3,
+    "question": {
+      "sk": "Ako si predstavuješ spoločné starnutie?",
+      "cs": "Jak si představuješ společné stárnutí?",
+      "hu": "Hogyan képzeled el a közös megöregedést?"
+    }
+  },
+  {
+    "id": 31,
+    "category": 4,
+    "question": {
+      "sk": "Kam by si šiel cez víkend?",
+      "cs": "Kam bys jel o víkendu?",
+      "hu": "Hová mennél hétvégén?"
+    }
+  },
+  {
+    "id": 32,
+    "category": 4,
+    "question": {
+      "sk": "Akú dovolenku máš rád?",
+      "cs": "Jakou dovolenou máš rád?",
+      "hu": "Milyen nyaralást szeretsz?"
+    }
+  },
+  {
+    "id": 33,
+    "category": 4,
+    "question": {
+      "sk": "Aký šport by sme skúsili spolu?",
+      "cs": "Jaký sport bychom zkusili spolu?",
+      "hu": "Milyen sportot próbálnánk ki együtt?"
+    }
+  },
+  {
+    "id": 34,
+    "category": 4,
+    "question": {
+      "sk": "Aký film by sme si pozreli?",
+      "cs": "Jaký film bychom si pustili?",
+      "hu": "Milyen filmet néznénk meg?"
+    }
+  },
+  {
+    "id": 35,
+    "category": 4,
+    "question": {
+      "sk": "Ako rád objavuješ nové miesta?",
+      "cs": "Jak rád objevuješ nová místa?",
+      "hu": "Hogyan szeretsz új helyeket felfedezni?"
+    }
+  },
+  {
+    "id": 36,
+    "category": 4,
+    "question": {
+      "sk": "Čo by sme sa naučili spolu?",
+      "cs": "Co bychom se naučili spolu?",
+      "hu": "Mit tanulnánk meg együtt?"
+    }
+  },
+  {
+    "id": 37,
+    "category": 4,
+    "question": {
+      "sk": "Ako vyzerá tvoje ideálne rande?",
+      "cs": "Jak vypadá tvé ideální rande?",
+      "hu": "Milyen az ideális randid?"
+    }
+  },
+  {
+    "id": 38,
+    "category": 4,
+    "question": {
+      "sk": "Ako rád tráviš čas s priateľmi?",
+      "cs": "Jak rád trávíš čas s přáteli?",
+      "hu": "Hogyan szeretsz időt tölteni a barátaiddal?"
+    }
+  },
+  {
+    "id": 39,
+    "category": 4,
+    "question": {
+      "sk": "Akú hudbu si pustíme na výlete?",
+      "cs": "Jakou hudbu si pustíme na výletě?",
+      "hu": "Milyen zenét hallgatnánk kirándulás közben?"
+    }
+  },
+  {
+    "id": 40,
+    "category": 4,
+    "question": {
+      "sk": "Aké nové dobrodružstvo by si skúsil?",
+      "cs": "Jaké nové dobrodružství bys zkusil?",
+      "hu": "Milyen új kalandot próbálnál ki?"
+    }
+  },
+  {
+    "id": 41,
+    "category": 5,
+    "question": {
+      "sk": "Máme rozdielne plány. Čo urobíme?",
+      "cs": "Máme rozdílné plány. Co uděláme?",
+      "hu": "Eltérő terveink vannak. Mit tegyünk?"
+    }
+  },
+  {
+    "id": 42,
+    "category": 5,
+    "question": {
+      "sk": "Ako riešiš nedorozumenia?",
+      "cs": "Jak řešíš nedorozumění?",
+      "hu": "Hogyan oldod meg a félreértéseket?"
+    }
+  },
+  {
+    "id": 43,
+    "category": 5,
+    "question": {
+      "sk": "Ako reaguješ na kritiku?",
+      "cs": "Jak reaguješ na kritiku?",
+      "hu": "Hogyan reagálsz a kritikára?"
+    }
+  },
+  {
+    "id": 44,
+    "category": 5,
+    "question": {
+      "sk": "Ako sa ospravedlňuješ?",
+      "cs": "Jak se omlouváš?",
+      "hu": "Hogyan kérsz bocsánatot?"
+    }
+  },
+  {
+    "id": 45,
+    "category": 5,
+    "question": {
+      "sk": "Partner potrebuje priestor. Čo urobíš?",
+      "cs": "Partner potřebuje prostor. Co uděláš?",
+      "hu": "A párodnak térre van szüksége. Mit teszel?"
+    }
+  },
+  {
+    "id": 46,
+    "category": 5,
+    "question": {
+      "sk": "Ako riešime rozdielny rozpočet?",
+      "cs": "Jak řešíme rozdílný rozpočet?",
+      "hu": "Hogyan kezeljük az eltérő költségvetést?"
+    }
+  },
+  {
+    "id": 47,
+    "category": 5,
+    "question": {
+      "sk": "Ako sa dohodneme na návšteve?",
+      "cs": "Jak se dohodneme na návštěvě?",
+      "hu": "Hogyan egyeztetünk egy látogatásról?"
+    }
+  },
+  {
+    "id": 48,
+    "category": 5,
+    "question": {
+      "sk": "Čo robíš, keď sa cítiš nepochopený?",
+      "cs": "Co děláš, když se cítíš nepochopený?",
+      "hu": "Mit teszel, ha úgy érzed, nem értenek meg?"
+    }
+  },
+  {
+    "id": 49,
+    "category": 5,
+    "question": {
+      "sk": "Ako riešime rozdielne záľuby?",
+      "cs": "Jak řešíme rozdílné záliby?",
+      "hu": "Hogyan kezeljük az eltérő hobbikat?"
+    }
+  },
+  {
+    "id": 50,
+    "category": 5,
+    "question": {
+      "sk": "Ako obnovíme pokoj po hádke?",
+      "cs": "Jak obnovíme klid po hádce?",
+      "hu": "Hogyan békülünk ki egy vita után?"
+    }
+  }
+]
