@@ -196,7 +196,7 @@ const flProfileMenu=$('profilepage');
 function flProfileGroup(start,end){const nodes=[];for(let n=start;n&&n!==end;n=n.nextElementSibling)nodes.push(n);const d=document.createElement('details');d.className='fl-profile-menu-group';const label=document.createElement('summary');d.append(label);start.before(d);d.append(...nodes);return {d,label};}
 const flProfilePhotoHeading=$('profilepage').querySelector('[data-i18n="16"]').closest('h2');
 const flProfileGroups=[flProfileGroup($('profile'),flProfilePhotoHeading),flProfileGroup(flProfilePhotoHeading,$('pushheading')),flProfileGroup($('pushheading'),$('privacytitle')),flProfileGroup($('privacytitle'),null)];
-flProfileMenu.append($('logout'));
+flProfileMenu.append($('logout'));flProfileGroups.forEach(({d})=>{d.setAttribute('name','fl-profile-settings');d.addEventListener('toggle',()=>{if(d.open)flProfileGroups.forEach(g=>{if(g.d!==d)g.d.open=false;});});});
 function flProfileMenuLanguage(){const labels=({sk:['👤 Upraviť profil','📷 Moje fotografie','🔔 Upozornenia','🔒 Súkromie a účet'],cs:['👤 Upravit profil','📷 Moje fotografie','🔔 Upozornění','🔒 Soukromí a účet'],hu:['👤 Profil szerkesztése','📷 Fotóim','🔔 Értesítések','🔒 Adatvédelem és fiók']})[language];flProfileGroups.forEach((g,i)=>g.label.textContent=labels[i]);}
 flProfileMenuLanguage();$('language').addEventListener('change',()=>queueMicrotask(flProfileMenuLanguage));
 </script></html>
