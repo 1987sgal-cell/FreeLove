@@ -21,6 +21,7 @@ self.addEventListener('fetch',event=>{
  const req=event.request;
  const icon=new URL('icon.svg',self.registration.scope).href;
  const manifest=new URL('manifest.json',self.registration.scope).href;
+ if(req.method==='GET'&&req.mode==='navigate'&&req.url.startsWith(self.registration.scope)){event.respondWith((async()=>{try{return await fetch(req);}catch{return new Response('<!doctype html><html lang="sk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FreeLove</title><body style="font:18px system-ui;padding:24px"><h1>FreeLove</h1><p>Bez internetu / Bez internetu / Nincs internetkapcsolat</p><p>Skontrolujte pripojenie. / Zkontrolujte připojení. / Ellenőrizze a kapcsolatot.</p><button onclick="location.reload()">Skúsiť znova / Zkusit znovu / Újra</button></body></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});}})());return;}
  if(req.method!=='GET'||![icon,manifest].includes(req.url))return;
  if(req.url===icon){event.respondWith((async()=>{const cache=await caches.open(FL_CACHE);const saved=await cache.match(req);if(saved)return saved;const response=await fetch(req);if(response.ok)await cache.put(req,response.clone());return response;})());return;}
  event.respondWith((async()=>{const cache=await caches.open(FL_CACHE);try{const response=await fetch(req);if(response.ok)await cache.put(req,response.clone());return response;}catch(error){const saved=await cache.match(req);if(saved)return saved;throw error;}})());
