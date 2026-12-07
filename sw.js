@@ -1,13 +1,13 @@
 self.addEventListener('push',event=>{
  let data={};try{data=event.data?.json()||{};}catch{}
  const lang=['sk','cs','hu'].includes(data.lang)?data.lang:'sk';
- const kind=['match','like'].includes(data.kind)?data.kind:'message';
- const labels={sk:['Máš novú správu','Máš novú vzájomnú zhodu','Niekto ti poslal srdiečko!'],cs:['Máš novou zprávu','Máš novou vzájemnou shodu','Někdo ti poslal srdíčko!'],hu:['Új üzeneted érkezett','Új kölcsönös kedvelésed van','Valaki kedvel téged!']};
- event.waitUntil(self.registration.showNotification('FreeLove',{body:labels[lang][kind==='like'?2:kind==='match'?1:0],tag:'fl-'+kind,data:{kind}}));
+ const kind=['match','like','recommendation'].includes(data.kind)?data.kind:'message';
+ const labels={sk:['Máš novú správu','Máš novú vzájomnú zhodu','Niekto ti poslal srdiečko!','Pribudli nové profily, ktoré by ťa mohli zaujať!'],cs:['Máš novou zprávu','Máš novou vzájemnou shodu','Někdo ti poslal srdíčko!','Přibyly nové profily, které by tě mohly zaujmout!'],hu:['Új üzeneted érkezett','Új kölcsönös kedvelésed van','Valaki kedvel téged!','Új profilok érkeztek, amelyek érdekelhetnek!']};
+ event.waitUntil(self.registration.showNotification('FreeLove',{body:labels[lang][kind==='recommendation'?3:kind==='like'?2:kind==='match'?1:0],tag:'fl-'+kind,data:{kind}}));
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
- const url=new URL('./?open='+ (['match','like'].includes(event.notification.data?.kind)?event.notification.data.kind:'message'),self.registration.scope).href;
+ const url=new URL('./?open='+ (['match','like','recommendation'].includes(event.notification.data?.kind)?event.notification.data.kind:'message'),self.registration.scope).href;
  event.waitUntil((async()=>{const windows=await clients.matchAll({type:'window',includeUncontrolled:true});for(const c of windows){if(c.url.startsWith(self.registration.scope)){try{const next=await c.navigate(url);if(next)return await next.focus();}catch{}try{await c.focus();c.postMessage({type:'fl-notification-open',kind:event.notification.data?.kind||'message'});return;}catch{}}}return clients.openWindow(url);})());
 });
 
