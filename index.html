@@ -211,4 +211,13 @@ flShareAppLanguage();$('language').addEventListener('change',()=>queueMicrotask(
 
 function flWelcomeLanguage(){const t=({sk:['❤️ Zoznamovanie zadarmo','💬 Správy zadarmo','🎮 Zoznamovacie hry','🌍 Slovensko, Česko, Maďarsko'],cs:['❤️ Seznamování zdarma','💬 Zprávy zdarma','🎮 Seznamovací hry','🌍 Slovensko, Česko, Maďarsko'],hu:['❤️ Ingyenes társkeresés','💬 Ingyenes üzenetek','🎮 Ismerkedős játékok','🌍 Szlovákia, Csehország, Magyarország']})[language];$('flWelcomeBenefits').replaceChildren(...t.map(v=>{const el=document.createElement('span');el.textContent=v;return el;}));}
 flWelcomeLanguage();$('language').addEventListener('change',()=>queueMicrotask(flWelcomeLanguage));
+
+const flAuthPassword=$('password');
+const flAuthPasswordToggle=document.createElement('button');flAuthPasswordToggle.type='button';flAuthPasswordToggle.className='secondary';flAuthPasswordToggle.style.cssText='width:auto;min-height:44px;margin:0 0 6px';
+const flAuthPasswordHint=document.createElement('small');flAuthPasswordHint.style.cssText='display:block;margin:0 0 8px';
+flAuthPassword.closest('label').after(flAuthPasswordToggle,flAuthPasswordHint);
+function flAuthPasswordLanguage(){const t=({sk:['Zobraziť heslo','Skryť heslo','Heslo musí mať aspoň 12 znakov.'],cs:['Zobrazit heslo','Skrýt heslo','Heslo musí mít alespoň 12 znaků.'],hu:['Jelszó megjelenítése','Jelszó elrejtése','A jelszó legalább 12 karakterből álljon.']})[language];const visible=flAuthPassword.type==='text';flAuthPasswordToggle.textContent=t[visible?1:0];flAuthPasswordToggle.setAttribute('aria-pressed',String(visible));flAuthPasswordHint.textContent=t[2];}
+flAuthPasswordToggle.onclick=()=>{flAuthPassword.type=flAuthPassword.type==='password'?'text':'password';flAuthPasswordLanguage();};
+new MutationObserver(()=>{if($('auth').hidden){flAuthPassword.type='password';flAuthPasswordLanguage();}}).observe($('auth'),{attributes:true,attributeFilter:['hidden']});
+flAuthPasswordLanguage();$('language').addEventListener('change',()=>queueMicrotask(flAuthPasswordLanguage));
 </script></html>
