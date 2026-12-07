@@ -8,7 +8,7 @@ self.addEventListener('push',event=>{
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
  const url=new URL('./?open='+ (['match','like'].includes(event.notification.data?.kind)?event.notification.data.kind:'message'),self.registration.scope).href;
- event.waitUntil((async()=>{const windows=await clients.matchAll({type:'window',includeUncontrolled:true});for(const c of windows){if(c.url.startsWith(self.registration.scope)){await c.navigate(url);return c.focus();}}return clients.openWindow(url);})());
+ event.waitUntil((async()=>{const windows=await clients.matchAll({type:'window',includeUncontrolled:true});for(const c of windows){if(c.url.startsWith(self.registration.scope)){try{const next=await c.navigate(url);if(next)return await next.focus();}catch{}try{await c.focus();c.postMessage({type:'fl-notification-open',kind:event.notification.data?.kind||'message'});return;}catch{}}}return clients.openWindow(url);})());
 });
 
 const FL_CACHE='freelove-static-v2';
