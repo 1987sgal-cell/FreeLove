@@ -141,4 +141,13 @@ new MutationObserver(flVerificationRefresh).observe($('account'),{attributes:tru
 new MutationObserver(()=>{if(!$('profilepage').hidden)void flVerificationRefresh();}).observe($('profilepage'),{attributes:true,attributeFilter:['hidden']});
 window.addEventListener('online',flVerificationRefresh);
 void flVerificationRefresh();
+const flVerificationStartButton=document.createElement('button');flVerificationStartButton.type='button';
+const flVerificationChallenge=document.createElement('p');flVerificationChallenge.setAttribute('role','status');
+const flVerificationTestLabels={sk:['Vyskúšať overovaciu výzvu','Ukáž na selfie tento počet prstov: ','Výzvu sa nepodarilo vytvoriť. Skús neskôr.','Iba test výzvy – neposielaj fotografiu.'],cs:['Vyzkoušet ověřovací výzvu','Ukaž na selfie tento počet prstů: ','Výzvu se nepodařilo vytvořit. Zkus to později.','Pouze test výzvy – neposílej fotografii.'],hu:['Ellenőrzési feladat kipróbálása','Mutass ennyi ujjat a szelfin: ','A feladat létrehozása sikertelen. Próbáld később.','Csak teszt – ne küldj fényképet.']};
+let flVerificationTestBusy=false,flVerificationTestEpoch=0;
+function flVerificationTestRender(){const t=flVerificationTestLabels[language];flVerificationStartButton.textContent=t[0];flVerificationChallenge.textContent=t[3];flVerificationPanel.append(flVerificationStartButton,flVerificationChallenge);}
+flVerificationStartButton.onclick=async()=>{if(flVerificationTestBusy||$('account').hidden)return;const epoch=++flVerificationTestEpoch;flVerificationTestBusy=true;flVerificationStartButton.disabled=true;try{const {data:{user}}=await db.auth.getUser();if(!user)return;const {data,error}=await db.rpc('fl_verification_start');const {data:{user:current}}=await db.auth.getUser();if(epoch!==flVerificationTestEpoch||current?.id!==user.id||$('account').hidden)return;const t=flVerificationTestLabels[language];flVerificationChallenge.textContent=!error&&Number.isInteger(data)&&data>=2&&data<=5?t[1]+data+'. '+t[3]:t[2];void flVerificationRefresh();}catch{if(epoch===flVerificationTestEpoch&&!$('account').hidden)flVerificationChallenge.textContent=flVerificationTestLabels[language][2];}finally{flVerificationTestBusy=false;flVerificationStartButton.disabled=false;}};
+$('language').addEventListener('change',flVerificationTestRender);
+new MutationObserver(()=>{flVerificationTestEpoch++;flVerificationTestRender();}).observe($('account'),{attributes:true,attributeFilter:['hidden']});
+flVerificationTestRender();
 </script></html>
