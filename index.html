@@ -199,4 +199,13 @@ const flProfileGroups=[flProfileGroup($('profile'),flProfilePhotoHeading),flProf
 flProfileMenu.append($('logout'));flProfileGroups.forEach(({d})=>{d.setAttribute('name','fl-profile-settings');d.addEventListener('toggle',()=>{if(d.open)flProfileGroups.forEach(g=>{if(g.d!==d)g.d.open=false;});});});
 function flProfileMenuLanguage(){const labels=({sk:['👤 Upraviť profil','📷 Moje fotografie','🔔 Upozornenia','🔒 Súkromie a účet'],cs:['👤 Upravit profil','📷 Moje fotografie','🔔 Upozornění','🔒 Soukromí a účet'],hu:['👤 Profil szerkesztése','📷 Fotóim','🔔 Értesítések','🔒 Adatvédelem és fiók']})[language];flProfileGroups.forEach((g,i)=>g.label.textContent=labels[i]);}
 flProfileMenuLanguage();$('language').addEventListener('change',()=>queueMicrotask(flProfileMenuLanguage));
+
+const flShareAppButton=document.createElement('button');
+flShareAppButton.type='button';flShareAppButton.className='secondary';
+const flShareAppNote=document.createElement('p');flShareAppNote.setAttribute('role','status');
+$('logout').before(flShareAppButton,flShareAppNote);
+const flShareAppLabels={sk:['💌 Pozvať priateľov','Objav FreeLove – bezplatná zoznamka.','Odkaz skopírovaný.','Skopíruj tento odkaz: '],cs:['💌 Pozvat přátele','Objev FreeLove – bezplatná seznamka.','Odkaz zkopírován.','Zkopíruj tento odkaz: '],hu:['💌 Barátok meghívása','Fedezd fel a FreeLove ingyenes társkeresőt.','Link másolva.','Másold ezt a linket: ']};
+function flShareAppLanguage(){flShareAppButton.textContent=(flShareAppLabels[language]||flShareAppLabels.sk)[0];flShareAppNote.textContent='';}
+flShareAppButton.onclick=async()=>{const t=flShareAppLabels[language]||flShareAppLabels.sk;const url=new URL('./',location.href).href;try{if(navigator.share){await navigator.share({title:'FreeLove',text:t[1],url});return;}}catch(e){if(e.name==='AbortError')return;}try{await navigator.clipboard.writeText(url);flShareAppNote.textContent=t[2];}catch{flShareAppNote.textContent=t[3]+url;}};
+flShareAppLanguage();$('language').addEventListener('change',()=>queueMicrotask(flShareAppLanguage));
 </script></html>
