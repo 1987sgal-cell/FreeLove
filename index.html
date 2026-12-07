@@ -124,4 +124,12 @@ window.addEventListener('pageshow',lifeReconnect);
 
 lifeButton.onclick=()=>{if(!lifePanel.hidden){lifeClose();return;}lifePanel.hidden=false;lifeRender();};
 new MutationObserver(()=>{if($('chatpanel').hidden)lifeClose();}).observe($('chatpanel'),{attributes:true,attributeFilter:['hidden']});
+
+const flVerificationPanel=document.createElement('section');
+flVerificationPanel.style.cssText='padding:14px;border:1px solid #d9b8c5;border-radius:14px;margin:12px 0';
+$('profile').after(flVerificationPanel);
+const flVerificationLabels={sk:['🛡️ Overenie fotografie','Dobrovoľné a bezplatné overenie fotografie moderátorom.','Selfie nebude verejná. Overenie fotografie nie je overením totožnosti.','Pripravujeme – zatiaľ neposielajte skutočné selfie.'],cs:['🛡️ Ověření fotografie','Dobrovolné a bezplatné ověření fotografie moderátorem.','Selfie nebude veřejná. Ověření fotografie není ověřením totožnosti.','Připravujeme – zatím neposílejte skutečné selfie.'],hu:['🛡️ Fénykép ellenőrzése','Önkéntes és ingyenes fénykép-ellenőrzés moderátor által.','A szelfi nem nyilvános. A fénykép ellenőrzése nem személyazonosság-ellenőrzés.','Előkészítés alatt – egyelőre ne küldj valódi szelfit.']};
+function flVerificationLanguage(){const t=flVerificationLabels[language]||flVerificationLabels.sk;const h=document.createElement('h3');h.textContent=t[0];const p=document.createElement('p');p.textContent=t[1];const n=document.createElement('p');n.textContent=t[2];const status=document.createElement('small');status.textContent=t[3];flVerificationPanel.replaceChildren(h,p,n,status);}
+$('language').addEventListener('change',flVerificationLanguage);
+flVerificationLanguage();
 </script></html>
