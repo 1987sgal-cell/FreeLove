@@ -12,11 +12,14 @@ jobs:
           python3 - <<'PY'
           import re, json, pathlib
           root = pathlib.Path('.')
-          html = (root / 'index.html').read_text()
-          scripts = re.findall(r'<script\b[^>]*>(.*?)</script>', html, re.S | re.I)
-          assert scripts, 'No scripts found'
-          for i, script in enumerate(scripts):
-              pathlib.Path('/tmp/freelove-%d.mjs' % i).write_text(script)
+          for page in ['index.html', 'admin.html', 'reset.html', 'auth-test.html']:
+              html = (root / page).read_text()
+              scripts = re.findall(r'<script\b[^>]*>(.*?)</script>', html, re.S | re.I)
+              assert scripts, 'No scripts found: ' + page
+              for i, script in enumerate(scripts):
+                  pathlib.Path('/tmp/freelove-%s-%d.mjs' % (page, i)).write_text(script)
+              if page in ['index.html', 'admin.html']:
+                  assert '/selfie.jpg' not in html, 'Legacy verification path: ' + page
           for name in ['manifest.json', 'life-questions.json']:
               json.loads((root / name).read_text())
           questions = json.loads((root / 'life-questions.json').read_text())
