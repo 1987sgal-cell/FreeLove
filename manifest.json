@@ -14,5 +14,12 @@
     }
   ],
   "id": "./",
-  "scope": "./"
+  "scope": "./",
+  "lang": "sk",
+  "dir": "ltr",
+  "description": "FreeLove – zoznamovanie na Slovensku, v Česku a Maďarsku.",
+  "categories": [
+    "social",
+    "lifestyle"
+  ]
 }
