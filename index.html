@@ -29,6 +29,36 @@ window.addEventListener('unhandledrejection', () => { if (!window.__flAuthReady)
 </script>
 <p id="auth-fallback-status" role="alert" hidden style="color:#982c50;padding:12px"></p>
 <script type="module">
+/* Independent login recovery: runs even if the large application module fails to initialize. */
+import {createClient as flCreateRecoveryClient} from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+const flRecoveryForm=document.getElementById('auth');
+const flRecoveryStatus=document.getElementById('auth-fallback-status');
+const flRecoveryClient=flCreateRecoveryClient('https://nfuwgihktsbtgmbqlosq.supabase.co','sb_publishable_ZUMUGTPRopZrSRp0A7WfuQ_hI1BgiK6',{auth:{persistSession:true,autoRefreshToken:true}});
+flRecoveryForm.addEventListener('submit',async event=>{
+  if(window.__flAuthReady)return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const email=document.getElementById('email').value.trim();
+  const password=document.getElementById('password').value;
+  if(!email||!password)return;
+  flRecoveryStatus.hidden=false;
+  flRecoveryStatus.textContent='Prihlasujem… / Přihlašuji… / Bejelentkezés…';
+  const button=flRecoveryForm.querySelector('button[type="submit"]');
+  button.disabled=true;
+  try{
+    const {data,error}=await flRecoveryClient.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    if(!data.session)throw new Error('No session returned');
+    flRecoveryStatus.textContent='Prihlásenie úspešné. Načítavam aplikáciu…';
+    location.reload();
+  }catch(error){
+    flRecoveryStatus.textContent=error?.message==='Invalid login credentials'?'Nesprávny e-mail alebo heslo. / Nesprávný e-mail nebo heslo. / Hibás e-mail vagy jelszó.':'Prihlásenie zlyhalo: '+(error?.message||'Neznáma chyba');
+    button.disabled=false;
+  }
+},{capture:true});
+window.__flRecoveryReady=true;
+</script>
+<script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm';
 const db=createClient('https://nfuwgihktsbtgmbqlosq.supabase.co','sb_publishable_ZUMUGTPRopZrSRp0A7WfuQ_hI1BgiK6',{auth:{persistSession:true,autoRefreshToken:true}});
 const $=id=>document.getElementById(id);
