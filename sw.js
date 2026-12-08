@@ -8,7 +8,7 @@ self.addEventListener('push',event=>{
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
  const target=new URL('./?open='+ (['match','like','recommendation'].includes(event.notification.data?.kind)?event.notification.data.kind:'message'),self.registration.scope);const d=event.notification.data||{};if(['message','match','like'].includes(d.kind)&&d.sender&&d.recipient){target.searchParams.set('sender',d.sender);target.searchParams.set('recipient',d.recipient);}const url=target.href;
- event.waitUntil((async()=>{const windows=await clients.matchAll({type:'window',includeUncontrolled:true});for(const c of windows){if(c.url.startsWith(self.registration.scope)){try{const next=await c.navigate(url);if(next)return await next.focus();}catch{}try{await c.focus();c.postMessage({type:'fl-notification-open',kind:event.notification.data?.kind||'message',sender:d.sender,recipient:d.recipient});return;}catch{}}}return clients.openWindow(url);})());
+ event.waitUntil((async()=>{const windows=await clients.matchAll({type:'window',includeUncontrolled:true});for(const c of windows){if(c.url.startsWith(self.registration.scope)){try{if(d.sender&&d.recipient&&['like','match'].includes(d.kind)){await c.focus();c.postMessage({type:'fl-notification-open',kind:d.kind,sender:d.sender,recipient:d.recipient});return;}const next=await c.navigate(url);if(next)return await next.focus();}catch{}try{await c.focus();c.postMessage({type:'fl-notification-open',kind:event.notification.data?.kind||'message',sender:d.sender,recipient:d.recipient});return;}catch{}}}return clients.openWindow(url);})());
 });
 
 const FL_CACHE='freelove-static-v3';
