@@ -3,11 +3,11 @@ self.addEventListener('push',event=>{
  const lang=['sk','cs','hu'].includes(data.lang)?data.lang:'sk';
  const kind=['match','like','recommendation'].includes(data.kind)?data.kind:'message';
  const labels={sk:['Máš novú správu','Máš novú vzájomnú zhodu','Niekto ti poslal srdiečko!','Pribudli nové profily, ktoré by ťa mohli zaujať!'],cs:['Máš novou zprávu','Máš novou vzájemnou shodu','Někdo ti poslal srdíčko!','Přibyly nové profily, které by tě mohly zaujmout!'],hu:['Új üzeneted érkezett','Új kölcsönös kedvelésed van','Valaki kedvel téged!','Új profilok érkeztek, amelyek érdekelhetnek!']};
- event.waitUntil(self.registration.showNotification('FreeLove',{body:labels[lang][kind==='recommendation'?3:kind==='like'?2:kind==='match'?1:0],tag:'fl-'+kind+(kind==='message'&&data.sender?'-'+data.sender:''),data:{kind,sender:data.sender,recipient:data.recipient}}));
+ event.waitUntil(self.registration.showNotification('FreeLove',{body:labels[lang][kind==='recommendation'?3:kind==='like'?2:kind==='match'?1:0],tag:'fl-'+kind+(['message','match','like'].includes(kind)&&data.sender?'-'+data.sender:''),data:{kind,sender:data.sender,recipient:data.recipient}}));
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
- const target=new URL('./?open='+ (['match','like','recommendation'].includes(event.notification.data?.kind)?event.notification.data.kind:'message'),self.registration.scope);const d=event.notification.data||{};if(d.kind==='message'&&d.sender&&d.recipient){target.searchParams.set('sender',d.sender);target.searchParams.set('recipient',d.recipient);}const url=target.href;
+ const target=new URL('./?open='+ (['match','like','recommendation'].includes(event.notification.data?.kind)?event.notification.data.kind:'message'),self.registration.scope);const d=event.notification.data||{};if(['message','match','like'].includes(d.kind)&&d.sender&&d.recipient){target.searchParams.set('sender',d.sender);target.searchParams.set('recipient',d.recipient);}const url=target.href;
  event.waitUntil((async()=>{const windows=await clients.matchAll({type:'window',includeUncontrolled:true});for(const c of windows){if(c.url.startsWith(self.registration.scope)){try{const next=await c.navigate(url);if(next)return await next.focus();}catch{}try{await c.focus();c.postMessage({type:'fl-notification-open',kind:event.notification.data?.kind||'message',sender:d.sender,recipient:d.recipient});return;}catch{}}}return clients.openWindow(url);})());
 });
 
