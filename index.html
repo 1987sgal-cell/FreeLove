@@ -191,10 +191,21 @@ html[data-fl-theme=dark] #chatpanel #messages,html[data-fl-theme=dark] #chatpane
 window.__flAuthReady = false;
 const flAuthForm = document.getElementById('auth');
 const flAuthNotice = document.getElementById('auth-fallback-status');
+function flFallbackText(sk,cs,hu) {
+  let lang=document.getElementById('language')?.value;
+  if(!window.__flAuthReady && !window.__flFallbackLanguageChanged) {
+    try { lang=localStorage.getItem('fl-language-explicit') || (navigator.language||'sk').slice(0,2); } catch {}
+  }
+  return ({sk,cs,hu})[lang] || sk;
+}
+document.getElementById('language').addEventListener('change',()=>{window.__flFallbackLanguageChanged=true;});
+
 function flAuthUnavailable() {
   if (window.__flAuthReady) return;
-  flAuthNotice.hidden = false;
-  flAuthNotice.textContent = 'Prihlasovanie sa nespustilo. Obnov stránku. / Přihlášení se nespustilo. Obnov stránku. / A bejelentkezés nem indult el. Frissítsd az oldalt.';
+  const notice=document.getElementById('auth-fallback-status');
+  if(!notice)return;
+  notice.hidden = false;
+  notice.textContent = flFallbackText('Prihlasovanie sa nespustilo. Obnov stránku.','Přihlášení se nespustilo. Obnov stránku.','A bejelentkezés nem indult el. Frissítsd az oldalt.');
 }
 flAuthForm.addEventListener('submit', function(event) {
   event.preventDefault();
@@ -221,17 +232,17 @@ flRecoveryForm.addEventListener('submit',async event=>{
   const password=document.getElementById('password').value;
   if(!email||!password)return;
   flRecoveryStatus.hidden=false;
-  flRecoveryStatus.textContent='Prihlasujem… / Přihlašuji… / Bejelentkezés…';
+  flRecoveryStatus.textContent=flFallbackText('Prihlasujem…','Přihlašuji…','Bejelentkezés…');
   const button=flRecoveryForm.querySelector('button[type="submit"]');
   button.disabled=true;
   try{
     const {data,error}=await flRecoveryClient.auth.signInWithPassword({email,password});
     if(error)throw error;
     if(!data.session)throw new Error('No session returned');
-    flRecoveryStatus.textContent='Prihlásenie úspešné. Načítavam aplikáciu…';
+    flRecoveryStatus.textContent=flFallbackText('Prihlásenie úspešné. Načítavam aplikáciu…','Přihlášení úspěšné. Načítám aplikaci…','Sikeres bejelentkezés. Az alkalmazás betöltése…');
     location.reload();
   }catch(error){
-    flRecoveryStatus.textContent=error?.message==='Invalid login credentials'?'Nesprávny e-mail alebo heslo. / Nesprávný e-mail nebo heslo. / Hibás e-mail vagy jelszó.':'Prihlásenie zlyhalo: '+(error?.message||'Neznáma chyba');
+    flRecoveryStatus.textContent=error?.message==='Invalid login credentials'?flFallbackText('Nesprávny e-mail alebo heslo.','Nesprávný e-mail nebo heslo.','Hibás e-mail vagy jelszó.'):flFallbackText('Prihlásenie zlyhalo. Skús to znova.','Přihlášení se nezdařilo. Zkus to znovu.','A bejelentkezés sikertelen. Próbáld újra.');
     button.disabled=false;
   }
 },{capture:true});
